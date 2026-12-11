@@ -318,7 +318,7 @@ async function send(p) {
     const j = await r.json(); if (!j.ok) { if (['limit', 'closed', 'not_found'].includes(j.error)) p.tries = 4; throw new Error(j.error); }
     p.status = 'done'; await dbOp('readwrite', s => s.delete(p.id)); refreshStats();
   } catch (e) {
-    p.tries++; p.status = p.tries >= 5 ? 'error' : 'queued';
+    p.tries++; p.status = p.tries >= 5 ? 'error' : 'queued'; if (p.status === 'error') toast('Gagal kirim: ' + String(e.message).slice(0, 70));
     if (p.status === 'queued') setTimeout(() => { p.busy = false; pump(); }, Math.min(30000, 2000 * 2 ** p.tries));
   }
   if (p.status !== 'queued') p.busy = false;

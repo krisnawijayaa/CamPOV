@@ -2,66 +2,91 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#121212">
 <title>POV Cam – Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
-:root{--bg:#121212;--card:#1c1c1e;--acc:#7B7EF8;--dim:#8a8a8a;--line:#ffffff14}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:#fff;font:400 16px/1.45 Jost,system-ui,sans-serif;padding:22px 16px 60px;max-width:760px;margin:auto}
-h1{font-size:26px;font-weight:600}h2{font-size:18px;font-weight:600;margin-bottom:12px}
-button{font:inherit;color:inherit;border:0;cursor:pointer;background:#2b2b2b;border-radius:22px;padding:9px 16px;font-weight:500}
-button.pri{background:var(--acc)}button.sm{padding:6px 12px;font-size:14px}button:disabled{opacity:.5}
-input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#111;color:#fff;font:inherit}
-input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
-.card{background:var(--card);border-radius:18px;padding:18px;margin-top:18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ev{border-top:1px solid var(--line);padding:14px 0}.ev:first-of-type{border:0}
-.ev b{font-size:18px;font-weight:500}.meta{color:var(--dim);font-size:14px;margin:2px 0 10px;word-break:break-all}
-.tag{font-size:12px;padding:2px 9px;border-radius:12px;margin-left:8px;background:#2a3a2f;color:#7be7a0;vertical-align:2px}
-.tag.arc{background:#3a3a3a;color:#bbb}.acts{display:flex;gap:8px;flex-wrap:wrap}
-#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2b2bee;padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
-#msg.on{opacity:1}.err{color:#ff8b8b}[hidden]{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px}
-.modal .box{background:#fff;color:#111;border-radius:18px;padding:18px;text-align:center;max-width:340px}
-.modal svg{width:260px;height:260px}
-@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+:root{--bg:#121212;--card:#1c1c1e;--acc:#7B7EF8;--pill:#2b2b2b;--dim:#8a8a8a;--line:#ffffff14;--red:#ff7b7b}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:#fff;font-family:Jost,system-ui,sans-serif}
+body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(60px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:rgba(40,40,40,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:21px}
+.btn{background:var(--pill);border-radius:30px;padding:11px 18px;font-size:16px;font-weight:500;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.btn.pri{background:var(--acc)}.btn.sm{padding:8px 14px;font-size:15px}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffffff90;font-weight:500}
+h1{font-size:30px;font-weight:500;line-height:1.15}
+.bar{display:flex;gap:10px;align-items:center;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:6px;flex-wrap:wrap}
+.tab{color:var(--acc);font-size:20px;font-weight:500;margin:14px 4px 4px}.tab span{display:inline-block;padding:4px 4px 8px;border-bottom:2px solid var(--acc)}
+.priv{color:var(--dim);font-size:15px;display:flex;gap:8px;align-items:center;margin:10px 4px 0}
+.ev{background:var(--card);border-radius:22px;overflow:hidden;margin-top:16px}
+.cov{position:relative;height:170px;background:radial-gradient(120% 90% at 30% 20%,#6b5b95,#2b2540 55%,#1a1a22) center/cover}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#1c1c1e00 35%,#1c1c1e 100%)}
+.cov .tag{position:absolute;top:12px;left:12px;z-index:2}
+.tag{font-size:12px;padding:4px 11px;border-radius:14px;background:#1f3a2a;color:#7be7a0;font-weight:500;backdrop-filter:blur(8px)}.tag.arc{background:#3a3a3acc;color:#ccc}
+.info{padding:0 18px 18px;margin-top:-34px;position:relative;z-index:2}
+.info h2{font-size:23px;font-weight:500;line-height:1.2;margin:4px 0 4px}
+.stat{color:var(--dim);font-size:17px}
+.link{display:flex;gap:8px;align-items:center;margin:12px 0;background:#111;border-radius:14px;padding:10px 12px;color:#ffffffb0;font-size:14px;min-width:0}
+.link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:#ffffff40;font-size:21px;font-weight:500;text-align:center;padding:60px 20px}
+.hero{position:relative;border-radius:26px;padding:70px 22px 26px;margin-top:10px;background:radial-gradient(120% 90% at 30% 20%,#6b5b95,#2b2540 55%,#1a1a22)}
+.hero h1{margin:6px 0 16px}
+label{display:block;font-size:13px;color:var(--dim);margin:14px 0 5px}
+input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #ffffff22;background:#111;color:#fff;font:inherit;font-size:17px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--red);font-size:15px;margin-top:10px;min-height:1px}
+.ov{position:fixed;inset:0;z-index:40;background:#000b;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#1c1c1e;border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:92dvh;overflow:auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:22px;font-weight:600}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cpick{display:flex;gap:12px;align-items:center}
+.cprev{width:112px;height:72px;border-radius:14px;background:#111 center/cover;flex:none;border:1px solid var(--line)}
+.cbtns{display:flex;gap:8px;flex-wrap:wrap}
+.dlg{align-items:center;padding:20px}.dlg .sheet{border-radius:24px;max-width:380px;padding:24px}
+.dlg p{color:#ffffffc0;line-height:1.5;margin:10px 0}.dlg .acts{justify-content:flex-end;margin-top:16px}
+.qr{background:#fff;color:#111;text-align:center}.qr svg{width:100%;max-width:260px;height:auto;stroke:none;fill:initial}
+.qr p{color:#111}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2b2bee;padding:10px 18px;border-radius:24px;font-size:15px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media(max-width:460px){.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><h1>POV Cam · Admin</h1><button id="out" class="sm" hidden>Keluar</button></div>
 
-<form id="login" class="card" onsubmit="return false">
-  <h2>Masuk</h2>
+<div class="head">
+  <div><div class="eyebrow">Admin</div><h1>POV Cam</h1></div>
+  <div style="display:flex;gap:8px"><button class="glass" id="refresh" aria-label="Muat ulang" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button>
+  <button class="btn sm" id="out" hidden>Keluar</button></div>
+</div>
+
+<form class="hero" id="login" onsubmit="return false">
+  <div class="eyebrow">Masuk</div><h1>Kelola event</h1>
   <label for="em">Email admin</label><input id="em" type="email" autocomplete="username">
   <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
-  <p id="lerr" class="err" style="margin-top:10px"></p>
-  <button class="pri" id="lgo" style="margin-top:12px">Masuk</button>
+  <p class="err" id="lerr"></p>
+  <button class="btn pri" id="lgo" style="margin-top:14px">Masuk</button>
 </form>
 
 <main id="app" hidden>
-  <section class="card">
-    <h2>Event baru</h2>
-    <label for="t">Judul</label><input id="t" placeholder="The Wedding of Shafa &amp; Krisna" maxlength="80">
-    <label for="s">Kode link (otomatis dari judul, boleh diubah)</label><input id="s" maxlength="60" placeholder="wedding-shafa-krisna">
-    <div class="grid2">
-      <div><label for="d">Tanggal acara (teks tampil)</label><input id="d" placeholder="27 Desember 2026"></div>
-      <div><label for="e">Berakhir (DD.MM.YY)</label><input id="e" placeholder="03.01.27"></div>
-      <div><label for="ms">Jatah jepretan per perangkat</label><input id="ms" type="number" min="1" max="100" value="20"></div>
-      <div><label for="mg">Maks upload galeri sekali pilih</label><input id="mg" type="number" min="1" max="20" value="5"></div>
-    </div>
-    <label for="c">URL foto sampul (opsional)</label><input id="c" type="url" placeholder="https://...">
-    <p id="cerr" class="err" style="margin-top:10px"></p>
-    <button class="pri" id="add" style="margin-top:12px">Buat event + folder Drive</button>
-  </section>
-  <section class="card"><h2>Daftar event</h2><div id="list">Memuat…</div></section>
+  <div class="bar"><button class="btn pri" id="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Event baru</button></div>
+  <div class="priv"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg>Hapus event tidak menghapus folder Drive</div>
+  <div class="tab"><span>Events</span></div>
+  <div id="list"><div class="empty">Memuat…</div></div>
 </main>
+<div id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
 
-<div id="msg"></div>
 <script>
 /* ===== KONFIGURASI ===== */
 const C = {
@@ -72,75 +97,153 @@ const C = {
 /* ======================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let tok = JSON.parse(localStorage.getItem('povadmin') || 'null'), mt;
-function say(m) { const e = $('msg'); e.textContent = m; e.classList.add('on'); clearTimeout(mt); mt = setTimeout(() => e.classList.remove('on'), 2400); }
+let tok = JSON.parse(localStorage.getItem('povadmin') || 'null'), tt, EVS = [];
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+const linkOf = slug => new URL('index.html?e=' + encodeURIComponent(slug), location.href).href;
+const slugify = s => s.toLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
+/* ---------- Auth & API ---------- */
 async function auth(body, grant) {
   const r = await fetch(`${C.SB_URL}/auth/v1/token?grant_type=${grant}`, { method: 'POST', headers: { apikey: C.SB_ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json(); if (!r.ok) throw new Error(j.error_description || j.msg || 'Login gagal');
-  tok = j; localStorage.setItem('povadmin', JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token }));
+  tok = { access_token: j.access_token, refresh_token: j.refresh_token }; localStorage.setItem('povadmin', JSON.stringify(tok));
 }
-async function api(path, opt = {}, retry = true) {
-  const r = await fetch(C.SB_URL + path, { ...opt, headers: { apikey: C.SB_ANON, Authorization: 'Bearer ' + tok.access_token, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
-  if (r.status === 401 && retry && tok.refresh_token) { await auth({ refresh_token: tok.refresh_token }, 'refresh_token'); return api(path, opt, false); }
+async function authFetch(url, opt = {}, retry = true) {
+  const r = await fetch(url, { ...opt, headers: { apikey: C.SB_ANON, Authorization: 'Bearer ' + tok.access_token, ...(opt.headers || {}) } });
+  if (r.status === 401 && retry && tok.refresh_token) { await auth({ refresh_token: tok.refresh_token }, 'refresh_token'); return authFetch(url, opt, false); }
+  return r;
+}
+async function api(path, opt = {}) {
+  const r = await authFetch(C.SB_URL + path, { ...opt, headers: { 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   if (!r.ok) throw new Error((await r.text()).slice(0, 200));
-  const t = await r.text(); return t ? JSON.parse(t) : null;   // return=minimal bisa 201/204 tanpa isi
+  const t = await r.text(); return t ? JSON.parse(t) : null;
 }
-function view() { const ok = !!tok; $('login').hidden = ok; $('app').hidden = !ok; $('out').hidden = !ok; if (ok) load(); }
-
+function view() { const ok = !!tok; $('login').hidden = ok; $('app').hidden = !ok; $('out').hidden = $('refresh').hidden = !ok; if (ok) load(); }
 $('lgo').onclick = async () => {
   $('lerr').textContent = ''; $('lgo').disabled = true;
   try { await auth({ email: $('em').value.trim(), password: $('pw').value }, 'password'); view(); } catch (e) { $('lerr').textContent = e.message; }
   $('lgo').disabled = false;
 };
 $('out').onclick = () => { localStorage.removeItem('povadmin'); tok = null; view(); };
+$('refresh').onclick = () => { load(); toast('Dimuat ulang'); };
 
-const slugify = s => s.toLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
-let slugTouched = false; $('s').oninput = () => slugTouched = true;
-$('t').oninput = () => { if (!slugTouched) $('s').value = slugify($('t').value); };
-const linkOf = slug => new URL('index.html?e=' + encodeURIComponent(slug), location.href).href;
+/* ---------- Sampul ---------- */
+async function shrink(file) {
+  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {
+    bmp = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+}
+async function uploadCover(file, slug) {
+  const path = `${slug}-${Date.now()}.jpg`;
+  const r = await authFetch(`${C.SB_URL}/storage/v1/object/covers/${path}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: await shrink(file) });
+  if (!r.ok) throw new Error('Upload sampul gagal: ' + (await r.text()).slice(0, 120));
+  return `${C.SB_URL}/storage/v1/object/public/covers/${path}`;
+}
+const delCoverFile = url => { const m = /\/object\/public\/covers\/(.+)$/.exec(url || ''); if (m) authFetch(`${C.SB_URL}/storage/v1/object/covers/${m[1]}`, { method: 'DELETE' }).catch(() => { }); };
+const bg = u => u ? `style="background-image:url('${esc(u)}')"` : '';
 
-$('add').onclick = async () => {
-  const title = $('t').value.trim(), slug = slugify($('s').value), er = $('cerr'); er.textContent = '';
-  if (!title) return er.textContent = 'Judul wajib diisi.';
-  if (slug.length < 3) return er.textContent = 'Kode link minimal 3 karakter.';
-  $('add').disabled = true; $('add').textContent = 'Membuat folder Drive…';
-  try {
-    if ((await api('/rest/v1/events?select=id&slug=eq.' + encodeURIComponent(slug))).length) throw new Error('Kode link sudah dipakai, ganti yang lain.');
-    const r = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'create_folder', token: tok.access_token, name: `${title} [${slug}]` }) });
-    const f = await r.json(); if (!f.ok) throw new Error(f.error === 'unauthorized' ? 'Akun ini bukan admin (cek ADMIN_EMAIL di Apps Script).' : f.error);
-    await api('/rest/v1/events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
-      slug, title, date_label: $('d').value.trim(), ends_on: $('e').value.trim(), max_shots: +$('ms').value || 20, max_gallery: +$('mg').value || 5,
-      cover_url: $('c').value.trim() || null, folder_id: f.folder_id }) });
-    say('Event dibuat'); ['t', 's', 'd', 'e', 'c'].forEach(i => $(i).value = ''); slugTouched = false; load();
-  } catch (e) { er.textContent = /duplicate|23505/.test(e.message) ? 'Kode link sudah dipakai, ganti yang lain.' : e.message; }
-  $('add').disabled = false; $('add').textContent = 'Buat event + folder Drive';
-};
-
+/* ---------- Daftar ---------- */
 async function load() {
   try {
-    const ev = await api('/rest/v1/events?select=*&order=created_at.desc');
-    $('list').innerHTML = ev.length ? ev.map(e => `<div class="ev"><b>${esc(e.title)}</b><span class="tag ${e.status === 'active' ? '' : 'arc'}">${e.status === 'active' ? 'Aktif' : 'Diarsipkan'}</span>
-      <div class="meta">${e.photo_count} foto · ${e.participant_count} peserta · ${esc(linkOf(e.slug))}</div>
-      <div class="acts"><button class="sm pri" data-a="copy" data-s="${esc(e.slug)}">Copy link</button><button class="sm" data-a="qr" data-s="${esc(e.slug)}">QR</button>
-      <button class="sm" data-a="drive" data-f="${esc(e.folder_id)}">Buka Drive</button>
-      <button class="sm" data-a="tog" data-id="${e.id}" data-st="${e.status}">${e.status === 'active' ? 'Arsipkan' : 'Aktifkan lagi'}</button></div></div>`).join('') : 'Belum ada event.';
-  } catch (e) { if (/JWT|401|expired/i.test(e.message)) { localStorage.removeItem('povadmin'); tok = null; view(); } else $('list').textContent = 'Gagal memuat: ' + e.message; }
-}
-$('list').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-  if (a === 'copy') { const l = linkOf(b.dataset.s); try { await navigator.clipboard.writeText(l); say('Link disalin'); } catch (x) { prompt('Salin link:', l); } }
-  if (a === 'drive') window.open('https://drive.google.com/drive/folders/' + b.dataset.f, '_blank', 'noopener');
-  if (a === 'qr') {
-    const q = qrcode(0, 'M'); q.addData(linkOf(b.dataset.s)); q.make(); const svg = q.createSvgTag(6, 2);
-    const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="box">${svg}<p style="margin:10px 0">${esc(b.dataset.s)}</p><button class="sm pri" data-d>Unduh SVG</button> <button class="sm" data-c>Tutup</button></div>`;
-    m.onclick = ev => { if (ev.target === m || ev.target.dataset.c !== undefined) m.remove(); if (ev.target.dataset.d !== undefined) { const x = document.createElement('a'); x.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); x.download = 'qr-' + b.dataset.s + '.svg'; x.click(); } };
-    document.body.appendChild(m);
+    EVS = await api('/rest/v1/events?select=*&order=created_at.desc');
+    $('list').innerHTML = EVS.length ? EVS.map(e => `<article class="ev">
+      <div class="cov" ${bg(e.cover_url)}><span class="tag ${e.status === 'active' ? '' : 'arc'}">${e.status === 'active' ? 'Aktif' : 'Diarsipkan'}</span></div>
+      <div class="info"><div class="eyebrow">${esc(e.date_label || '—')}</div><h2>${esc(e.title)}</h2>
+        <div class="stat">${e.photo_count} Photos • ${e.participant_count} Participants</div>
+        <div class="link"><span>${esc(linkOf(e.slug))}</span></div>
+        <div class="acts">
+          <button class="btn sm pri" data-a="copy" data-id="${e.id}">Copy link</button>
+          <button class="btn sm" data-a="qr" data-id="${e.id}">QR</button>
+          <button class="btn sm" data-a="edit" data-id="${e.id}">Edit</button>
+          <button class="btn sm" data-a="drive" data-id="${e.id}">Drive</button>
+          <button class="btn sm" data-a="tog" data-id="${e.id}">${e.status === 'active' ? 'Arsipkan' : 'Aktifkan'}</button>
+          <button class="btn sm danger" data-a="del" data-id="${e.id}">Hapus</button>
+        </div></div></article>`).join('') : '<div class="empty">Belum ada event.<br>Buat yang pertama!</div>';
+  } catch (e) {
+    if (/JWT|401|expired/i.test(e.message)) { localStorage.removeItem('povadmin'); tok = null; view(); }
+    else $('list').innerHTML = `<div class="empty" style="font-size:17px">Gagal memuat: ${esc(e.message)}</div>`;
   }
-  if (a === 'tog') {
-    const to = b.dataset.st === 'active' ? 'archived' : 'active';
-    if (to === 'archived' && !confirm('Arsipkan event ini? Link tamu akan berhenti menerima foto. Folder Drive tidak dihapus.')) return;
-    try { await api('/rest/v1/events?id=eq.' + b.dataset.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status: to }) }); say(to === 'archived' ? 'Diarsipkan' : 'Diaktifkan'); load(); } catch (x) { say('Gagal: ' + x.message); }
+}
+
+/* ---------- Sheet & dialog ---------- */
+function overlay(html, cls = '') { const o = document.createElement('div'); o.className = 'ov ' + cls; o.innerHTML = `<div class="sheet ${cls === 'dlg' ? '' : ''}">${html}</div>`; o.onmousedown = e => { if (e.target === o) o.remove(); }; document.body.appendChild(o); return o; }
+function confirmBox(title, text, okLabel, danger, needType) {
+  return new Promise(res => {
+    const o = overlay(`<h2>${esc(title)}</h2><p>${text}</p>${needType ? `<input id="ct" placeholder="${esc(needType)}" autocomplete="off">` : ''}<div class="acts"><button class="btn sm" data-n>Batal</button><button class="btn sm ${danger ? 'danger' : 'pri'}" data-y ${needType ? 'disabled' : ''}>${esc(okLabel)}</button></div>`, 'dlg');
+    const y = o.querySelector('[data-y]'); if (needType) o.querySelector('#ct').oninput = ev => y.disabled = ev.target.value.trim() !== needType;
+    o.querySelector('[data-n]').onclick = () => { o.remove(); res(false); }; y.onclick = () => { o.remove(); res(true); };
+  });
+}
+function pickFile() { return new Promise(res => { const f = $('file'); f.value = ''; f.onchange = () => res(f.files[0] || null); f.click(); }); }
+
+function form(ev) {
+  const edit = !!ev; let newFile = null, removeCover = false;
+  const o = overlay(`<div class="row"><h2>${edit ? 'Edit event' : 'Event baru'}</h2><button class="glass" data-x aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label for="f_t">Judul</label><input id="f_t" maxlength="80" placeholder="The Wedding of Shafa &amp; Krisna" value="${esc(ev?.title)}">
+    <label for="f_s">Kode link ${edit ? '(tidak bisa diubah)' : '(otomatis dari judul)'}</label><input id="f_s" maxlength="60" placeholder="wedding-shafa-krisna" value="${esc(ev?.slug)}" ${edit ? 'disabled' : ''}>
+    <div class="g2"><div><label for="f_d">Tanggal acara</label><input id="f_d" placeholder="27 Desember 2026" value="${esc(ev?.date_label)}"></div>
+    <div><label for="f_e">Berakhir (DD.MM.YY)</label><input id="f_e" placeholder="03.01.27" value="${esc(ev?.ends_on)}"></div>
+    <div><label for="f_m">Jatah jepretan / perangkat</label><input id="f_m" type="number" min="1" max="100" value="${ev?.max_shots ?? 20}"></div>
+    <div><label for="f_g">Maks upload galeri</label><input id="f_g" type="number" min="1" max="20" value="${ev?.max_gallery ?? 5}"></div></div>
+    <label>Foto sampul</label><div class="cpick"><div class="cprev" id="cp" ${bg(ev?.cover_url)}></div>
+    <div class="cbtns"><button class="btn sm" data-pick>Pilih foto</button><button class="btn sm" data-rm ${ev?.cover_url ? '' : 'hidden'}>Hapus</button></div></div>
+    <p class="err" id="f_err"></p><button class="btn pri" data-save style="margin-top:14px;width:100%;justify-content:center">${edit ? 'Simpan' : 'Buat event + folder Drive'}</button>`);
+  const $o = s => o.querySelector(s); let touched = edit;
+  $o('[data-x]').onclick = () => o.remove();
+  $o('#f_s').oninput = () => touched = true; $o('#f_t').oninput = () => { if (!touched) $o('#f_s').value = slugify($o('#f_t').value); };
+  $o('[data-pick]').onclick = async () => { const f = await pickFile(); if (!f) return; newFile = f; removeCover = false; $o('#cp').style.backgroundImage = `url('${URL.createObjectURL(f)}')`; $o('[data-rm]').hidden = false; };
+  $o('[data-rm]').onclick = () => { newFile = null; removeCover = true; $o('#cp').style.backgroundImage = ''; $o('[data-rm]').hidden = true; };
+  $o('[data-save]').onclick = async () => {
+    const er = $o('#f_err'), b = $o('[data-save]'); er.textContent = '';
+    const title = $o('#f_t').value.trim(), slug = edit ? ev.slug : slugify($o('#f_s').value);
+    if (!title) return er.textContent = 'Judul wajib diisi.';
+    if (slug.length < 3) return er.textContent = 'Kode link minimal 3 karakter.';
+    const data = { title, date_label: $o('#f_d').value.trim(), ends_on: $o('#f_e').value.trim(), max_shots: +$o('#f_m').value || 20, max_gallery: +$o('#f_g').value || 5 };
+    b.disabled = true; const lbl = b.textContent;
+    try {
+      if (edit) {
+        b.textContent = 'Menyimpan…';
+        if (newFile) { data.cover_url = await uploadCover(newFile, slug); delCoverFile(ev.cover_url); }
+        else if (removeCover) { data.cover_url = null; delCoverFile(ev.cover_url); }
+        await api('/rest/v1/events?id=eq.' + ev.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(data) });
+      } else {
+        b.textContent = 'Membuat folder Drive…';
+        if ((await api('/rest/v1/events?select=id&slug=eq.' + encodeURIComponent(slug))).length) throw new Error('Kode link sudah dipakai, ganti yang lain.');
+        const r = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'create_folder', token: tok.access_token, name: `${title} [${slug}]` }) });
+        const f = await r.json(); if (!f.ok) throw new Error(f.error === 'unauthorized' ? 'Akun ini bukan admin (cek ADMIN_EMAIL di Apps Script).' : f.error);
+        b.textContent = 'Menyimpan…';
+        if (newFile) data.cover_url = await uploadCover(newFile, slug);
+        await api('/rest/v1/events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...data, slug, folder_id: f.folder_id }) });
+      }
+      o.remove(); toast(edit ? 'Perubahan disimpan' : 'Event dibuat'); load();
+    } catch (e) { er.textContent = /duplicate|23505/.test(e.message) ? 'Kode link sudah dipakai, ganti yang lain.' : e.message; b.disabled = false; b.textContent = lbl; }
+  };
+}
+$('new').onclick = () => form();
+
+/* ---------- Aksi kartu ---------- */
+$('list').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return; const ev = EVS.find(x => x.id === b.dataset.id); if (!ev) return;
+  switch (b.dataset.a) {
+    case 'copy': { const l = linkOf(ev.slug); try { await navigator.clipboard.writeText(l); toast('Link disalin'); } catch (x) { prompt('Salin link:', l); } break; }
+    case 'drive': window.open('https://drive.google.com/drive/folders/' + ev.folder_id, '_blank', 'noopener'); break;
+    case 'edit': form(ev); break;
+    case 'qr': {
+      const q = qrcode(0, 'M'); q.addData(linkOf(ev.slug)); q.make(); const svg = q.createSvgTag(6, 2);
+      const o = overlay(`<div class="qr" style="border-radius:18px;padding:12px">${svg}<p style="margin:8px 0 12px;font-weight:500">${esc(ev.title)}</p></div><div class="acts" style="margin-top:14px;justify-content:center"><button class="btn sm pri" data-d>Unduh SVG</button><button class="btn sm" data-c>Tutup</button></div>`, 'dlg');
+      o.querySelector('[data-c]').onclick = () => o.remove();
+      o.querySelector('[data-d]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = 'qr-' + ev.slug + '.svg'; a.click(); };
+      break; }
+    case 'tog': {
+      const to = ev.status === 'active' ? 'archived' : 'active';
+      if (to === 'archived' && !await confirmBox('Arsipkan event?', 'Link tamu berhenti menerima foto dan menampilkan "Event ini sudah berakhir". Folder Drive tetap ada. Bisa diaktifkan lagi kapan saja.', 'Arsipkan')) return;
+      try { await api('/rest/v1/events?id=eq.' + ev.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status: to }) }); toast(to === 'archived' ? 'Diarsipkan' : 'Diaktifkan'); load(); } catch (x) { toast('Gagal: ' + x.message); }
+      break; }
+    case 'del':
+      if (!await confirmBox('Hapus event?', `Event <b>${esc(ev.title)}</b> dihapus permanen dari daftar dan link tamunya mati. <b>Folder Drive dan semua fotonya tidak ikut terhapus.</b> Ketik <b>${esc(ev.slug)}</b> untuk konfirmasi.`, 'Hapus', true, ev.slug)) return;
+      try { await api('/rest/v1/events?id=eq.' + ev.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); delCoverFile(ev.cover_url); toast('Event dihapus'); load(); } catch (x) { toast('Gagal: ' + x.message); }
+      break;
   }
 };
 view();

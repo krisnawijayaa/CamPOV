@@ -84,7 +84,7 @@ async function api(path, opt = {}, retry = true) {
   const r = await fetch(C.SB_URL + path, { ...opt, headers: { apikey: C.SB_ANON, Authorization: 'Bearer ' + tok.access_token, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   if (r.status === 401 && retry && tok.refresh_token) { await auth({ refresh_token: tok.refresh_token }, 'refresh_token'); return api(path, opt, false); }
   if (!r.ok) throw new Error((await r.text()).slice(0, 200));
-  return r.status === 204 ? null : r.json();
+  const t = await r.text(); return t ? JSON.parse(t) : null;   // return=minimal bisa 201/204 tanpa isi
 }
 function view() { const ok = !!tok; $('login').hidden = ok; $('app').hidden = !ok; $('out').hidden = !ok; if (ok) load(); }
 
@@ -106,6 +106,7 @@ $('add').onclick = async () => {
   if (slug.length < 3) return er.textContent = 'Kode link minimal 3 karakter.';
   $('add').disabled = true; $('add').textContent = 'Membuat folder Drive…';
   try {
+    if ((await api('/rest/v1/events?select=id&slug=eq.' + encodeURIComponent(slug))).length) throw new Error('Kode link sudah dipakai, ganti yang lain.');
     const r = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'create_folder', token: tok.access_token, name: `${title} [${slug}]` }) });
     const f = await r.json(); if (!f.ok) throw new Error(f.error === 'unauthorized' ? 'Akun ini bukan admin (cek ADMIN_EMAIL di Apps Script).' : f.error);
     await api('/rest/v1/events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
